@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Connecté Intelligent - Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00d4ff, #533483, #00ffaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00d4ff;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #00d4ff;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #00d4ff;
+            text-decoration: none;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            gap: 1rem;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+
+        .project-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 5% 5rem 5%;
+        }
+
+        .project-header {
+            margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #00d4ff, #533483, #00ffaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.1rem;
+        }
+
+        .project-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .badge-scolaire {
+            background: rgba(233, 69, 96, 0.2);
+            border: 2px solid #e94560;
+            color: #e94560;
+        }
+
+        .badge-personnel {
+            background: rgba(0, 212, 255, 0.2);
+            border: 2px solid #00d4ff;
+            color: #00d4ff;
+        }
+
+        .badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            color: #b0b0b0;
+            font-size: 1rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item strong {
+            color: #00d4ff;
+        }
+
+        .video-container {
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 25px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+                        0 0 40px rgba(0, 212, 255, 0.15);
+            transition: all 0.3s;
+            animation: slideUp 1s ease-out 0.3s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .video-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6),
+                        0 0 50px rgba(0, 212, 255, 0.25);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* Ratio 16:9 */
+            background: linear-gradient(135deg, #533483, #00d4ff, #00ffaa);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .video-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: shimmer 3s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .video-wrapper iframe,
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            z-index: 2;
+        }
+        .video-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* remplissage sans déformation */
+    object-position: center; /* centre l’image dans le cadre */
+    border-radius: 15px;
+    border: none;
+    z-index: 0;
+}
+
+
+        .description-section {
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 25px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 1s ease-out 0.6s backwards;
+        }
+
+        .description-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #00d4ff;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .description-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #00d4ff, #533483);
+            border-radius: 2px;
+        }
+
+        .description-section h3 {
+            color: #00ffaa;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .description-section p {
+            color: #d0d0d0;
+            line-height: 1.9;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .description-section ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .description-section li {
+            color: #d0d0d0;
+            line-height: 1.8;
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .description-section li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-size: 1.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .tech-tag {
+            padding: 0.6rem 1.3rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            border-radius: 20px;
+            color: #00d4ff;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .tech-tag:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        .highlight-box {
+            background: rgba(83, 52, 131, 0.2);
+            border-left: 4px solid #533483;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+        }
+
+        /* Carte "Coup de coeur" / prix de l'équipe */
+        .award-card {
+            display: flex;
+            align-items: center;
+            gap: 1.3rem;
+            background: linear-gradient(135deg, rgba(255, 200, 60, 0.12), rgba(26, 26, 46, 0.6));
+            border: 1px solid rgba(255, 200, 60, 0.45);
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: slideUp 1s ease-out 0.2s backwards;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 200, 60, 0.12);
+        }
+
+        .award-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6), 0 0 55px rgba(255, 200, 60, 0.28);
+            border-color: rgba(255, 200, 60, 0.8);
+        }
+
+        .award-card .award-icon { font-size: 2.4rem; line-height: 1; }
+        .award-card .award-text { display: flex; flex-direction: column; gap: 0.35rem; }
+        .award-card .award-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            color: #ffc83c;
+        }
+        .award-card .award-title { font-size: 1.15rem; font-weight: 700; color: #fff; }
+        .award-card .award-desc { font-size: 0.95rem; color: #b0b0b0; line-height: 1.6; }
+
+        /* Image du projet : affichée sans recadrage ni déformation */
+        .video-container .video-wrapper {
+            padding-bottom: 0;
+            background: none;
+            box-shadow: none;
+        }
+        .video-container .video-wrapper::before { display: none; }
+        .video-container .video-wrapper img {
+            position: static;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(26, 26, 46, 0.98);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .project-title {
+                font-size: 2.5rem;
+            }
+
+            .video-container,
+            .description-section {
+                padding: 1.5rem;
+            }
+
+            .description-section h2 {
+                font-size: 1.6rem;
+            }
+
+            .project-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Thibaud Margotteau</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="index.html#projects">Projets</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+<div class="project-container">
+    <a href="index.html" class="back-button">← Retour aux projets</a>
+
+    <div class="project-header">
+        <h1 class="project-title">Parking Connecté</h1>
+
+        <div class="project-badges">
+            <span class="badge badge-scolaire">Scolaire</span>
+        </div>
+
+        <div class="project-meta">
+            <div class="meta-item">
+                <strong>Année :</strong>
+                <span>Septembre 2025 – Juin 2026</span>
+            </div>
+            <div class="meta-item">
+                <strong>Durée du projet :</strong>
+                <span>10 mois</span>
+            </div>
+            <div class="meta-item">
+                <strong>Équipe :</strong>
+                <span>4 personnes</span>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://www.esilv.fr/parking-intelligent-les-projets-du-showroom-du-bachelor-informatique-cybersecurite/#attachment_42365"
+       target="_blank" rel="noopener" class="award-card">
+        <span class="award-icon">🏆</span>
+        <span class="award-text">
+            <span class="award-label">Coup de cœur</span>
+            <span class="award-title">Prix de la meilleure réalisation</span>
+            <span class="award-desc">Décerné à notre équipe lors du showroom du Bachelor Informatique &amp; Cybersécurité de l'ESILV — lire l'article ↗</span>
+        </span>
+    </a>
+
+    <div class="video-container">
+        <div class="video-wrapper">
+            <img src="image_parking.jpeg" alt="Maquette du parking connecté intelligent">
+        </div>
+    </div>
+
+<a href="parking.pdf" target="_blank" style="
+    display: block;
+    background: rgba(26, 26, 46, 0.6);
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: slideUp 1s ease-out 0.45s backwards;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 212, 255, 0.15);
+    text-decoration: none;
+" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 25px 70px rgba(0, 0, 0, 0.6), 0 0 50px rgba(0, 212, 255, 0.25)'; this.style.borderColor='rgba(0, 212, 255, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 212, 255, 0.15)'; this.style.borderColor='rgba(255, 255, 255, 0.1)'">
+    <span style="font-size: 1.1rem; color: #00d4ff; font-weight: 700;">
+        Lire le compte rendu (25 pages) 📥
+    </span>
+</a>
+
+<div class="description-section">
+    <h2>Description du Projet</h2>
+    <p>
+        Réalisé en équipe de 4 à l'<strong>ESILV</strong>, ce projet consistait à concevoir et à réaliser un
+        <strong>prototype de parking connecté</strong> combinant <strong>électronique embarquée</strong> et
+        <strong>interface web</strong>. Le système gère l'entrée et la sortie des véhicules de façon autonome
+        grâce à la <strong>reconnaissance de plaques d'immatriculation</strong> et au <strong>contrôle motorisé
+        des barrières</strong>, avec un <strong>suivi en temps réel de l'occupation des places</strong>.
+    </p>
+    <p>
+        La démarche a été menée de bout en bout : étude de l'existant (Q-Park, Indigo, Effia, OnePark),
+        rédaction d'un cahier des charges, simulation électronique sous Tinkercad, puis montage et tests
+        du prototype. La structure de la maquette (5 places, dont une place PMR) a été fabriquée au fablab
+        à la découpeuse laser, le tout dans un budget de 150 € (coût final : 145,34 € TTC).
+    </p>
+
+    <h3>Fonctionnalités Principales</h3>
+    <ul>
+        <li><strong>Reconnaissance automatique de plaques d'immatriculation</strong> via caméra embarquée.</li>
+        <li><strong>Contrôle automatisé</strong> de l'ouverture et de la fermeture des barrières (servomoteur), avec ouverture manuelle de secours.</li>
+        <li><strong>Détection de présence et d'occupation des places</strong> par capteurs ultrason (HC-SR04) et capteurs infrarouges à l'entrée / sortie.</li>
+        <li><strong>Signalisation lumineuse</strong> de l'état de chaque place (LED verte = libre, LED rouge = occupée) et affichage du nombre de places libres sur écran LCD.</li>
+        <li><strong>Interface web de gestion et de visualisation</strong> : espace utilisateur (compte, plaque, mot de passe) et espace administrateur CRUD (utilisateurs, abonnements, places, statistiques).</li>
+        <li><strong>Base de données relationnelle</strong> modélisée sous MySQL Workbench et gérée via l'ORM Doctrine (tables <em>user</em>, <em>vehicle</em>, <em>occupation</em>, <em>parking_slot</em>).</li>
+        <li>Tarification automatique à la sortie : 0,00 € pour les abonnés actifs, 5,00 € pour les tickets standards.</li>
+    </ul>
+
+    <h3>Architecture Technique</h3>
+    <p>
+        Le système s'appuie sur deux cartes Arduino : une <strong>Mega 2560</strong> comme contrôleur central
+        (traitement des capteurs et pilotage des actionneurs) et une <strong>Uno R4 Wi-Fi</strong> dédiée à la
+        caméra. À l'entrée, un capteur détecte le véhicule et déclenche un <strong>script Python</strong> qui
+        capture l'image de la plaque, l'envoie à une <strong>API de reconnaissance de texte</strong>, puis
+        interroge une <strong>API REST développée sous Symfony</strong> reliée à la base <strong>MySQL</strong>.
+        Selon le solde et le statut d'abonnement de l'usager, une commande est renvoyée à l'Arduino Mega qui
+        autorise ou refuse l'accès en pilotant la barrière.
+    </p>
+
+    <h3>Stack Technique</h3>
+    <div class="tech-stack">
+        <span class="tech-tag">ESP32-CAM</span>
+        <span class="tech-tag">Capteurs HC-SR04</span>
+        <span class="tech-tag">Arduino / C</span>
+        <span class="tech-tag">Développement embarqué</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Symfony / API REST</span>
+        <span class="tech-tag">Interface web</span>
+        <span class="tech-tag">MySQL / MySQL Workbench</span>
+    </div>
+
+    <h3>Mon Rôle</h3>
+    <p>
+        Développement embarqué : gestion des capteurs, pilotage des barrières et intégration de la
+        reconnaissance de plaques. J'ai également contribué à l'interface web, en collaboration au sein
+        d'une équipe de 4.
+    </p>
+
+    <div class="highlight-box">
+    <p>
+        <strong>Point clé :</strong> l'importance d'une <strong>étude des composants approfondie</strong> dès
+        la phase de conception. Le manque d'anticipation sur le nombre d'entrées-sorties et sur la puissance
+        d'alimentation nous a obligés à revoir l'architecture en cours de route (répartition sur deux cartes,
+        ajout d'un condensateur pour stabiliser la tension).
+    </p>
+    </div>
+</div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+    <script>
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+            });
+
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
